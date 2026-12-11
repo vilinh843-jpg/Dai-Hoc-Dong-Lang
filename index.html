@@ -8,7 +8,1157 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;1,6..72,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <style>
+:root {
+  --bg: #121110;
+  --bg-alt: #181614;
+  --surface: #1E1C19;
+  --surface-raised: #262320;
+  --text: #F2EDE4;
+  --text-muted: #B6ADA1;
+  --border: #36312C;
+  --border-strong: #4F4740;
+  --red: #DC2626;
+  --red-soft: #F87171;
+  --red-bg: rgba(220, 38, 38, 0.14);
+  --amber: #D97706;
+  --amber-soft: #FBBF24;
+  --amber-bg: rgba(217, 119, 6, 0.14);
+  --green-soft: #4ADE80;
+  --green-bg: rgba(22, 163, 74, 0.14);
+  --font-display: 'Newsreader', Georgia, serif;
+  --font-body: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', Consolas, Monaco, monospace;
+  --radius: 4px;
+  --max-w: 1140px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 32px 32px;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--amber-soft);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--red);
+  color: #fff;
+  padding: 10px 16px;
+  z-index: 999;
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  left: 12px;
+  top: 12px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Emergency top strip */
+.alert-strip {
+  background: #1A0E0E;
+  border-bottom: 1px solid #4A1919;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.alert-strip-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.alert-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--red-soft);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--red);
+  display: inline-block;
+  animation: pulse 1.8s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+.alert-strip-text {
+  color: var(--text-muted);
+}
+
+/* Header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(18, 17, 16, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 62px;
+  flex-wrap: wrap;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.brand-icon {
+  color: var(--red);
+  flex-shrink: 0;
+}
+
+.brand-text {
+  font-family: var(--font-mono);
+  font-size: 14px;
+}
+
+.brand-sub {
+  color: var(--text-muted);
+  font-weight: 400;
+  margin-left: 6px;
+  padding-left: 8px;
+  border-left: 1px solid var(--border-strong);
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.main-nav a {
+  padding: 8px 12px;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-muted);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+
+.main-nav a:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+  background: var(--surface);
+}
+
+.main-nav a.nav-cta {
+  background: var(--red);
+  color: #fff;
+  font-weight: 600;
+  border-color: var(--red);
+}
+
+.main-nav a.nav-cta:hover {
+  background: #B91C1C;
+  border-color: #B91C1C;
+  color: #fff;
+}
+
+/* Hero */
+.hero {
+  padding: 56px 0 64px;
+  border-bottom: 1px solid var(--border);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.kicker-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.tag {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  padding: 4px 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-muted);
+  border-radius: var(--radius);
+}
+
+.tag-red {
+  border-color: rgba(220, 38, 38, 0.6);
+  background: var(--red-bg);
+  color: var(--red-soft);
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 4.8vw, 3.65rem);
+  line-height: 1.12;
+  margin: 0 0 18px;
+  letter-spacing: -0.015em;
+  color: #FAF6F0;
+}
+
+.hero-lead {
+  font-size: 17px;
+  color: #D9D2C7;
+  margin: 0 0 28px;
+  max-width: 60ch;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 18px;
+  font-size: 14.5px;
+  font-weight: 600;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: var(--red);
+  color: #fff;
+  border-color: var(--red);
+}
+
+.btn-primary:hover {
+  background: #B91C1C;
+  border-color: #B91C1C;
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+.btn-secondary:hover {
+  background: var(--surface-raised);
+  border-color: var(--text-muted);
+}
+
+.btn-sm {
+  min-height: 36px;
+  padding: 6px 12px;
+  font-size: 13px;
+}
+
+.hero-dossier {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-top: 3px solid var(--red);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+.dossier-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 14px;
+  border-bottom: 1px dashed var(--border-strong);
+  margin-bottom: 14px;
+}
+
+.mono-label {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--amber-soft);
+  text-transform: uppercase;
+}
+
+.stamp-red {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--red-soft);
+  border: 1px solid var(--red);
+  padding: 2px 8px;
+  letter-spacing: 0.08em;
+}
+
+.dossier-stats {
+  margin: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.dossier-stats div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+
+.dossier-stats dt {
+  color: var(--text-muted);
+}
+
+.dossier-stats dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+  color: var(--text);
+}
+
+.dossier-note {
+  margin: 14px 0 0;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* Sections */
+.section {
+  padding: 64px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.section-alt {
+  background: var(--bg-alt);
+}
+
+.section-header {
+  max-width: 72ch;
+  margin-bottom: 32px;
+}
+
+.section-code {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--red-soft);
+  letter-spacing: 0.1em;
+  margin-bottom: 8px;
+}
+
+.section-header h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.2vw, 2.45rem);
+  line-height: 1.2;
+  margin: 0 0 10px;
+  color: #FAF6F0;
+}
+
+.section-sub {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 15.5px;
+}
+
+/* Cards */
+.card-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.field-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+.field-card-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--red-soft);
+  margin-bottom: 10px;
+}
+
+.field-card h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  color: #FAF6F0;
+}
+
+.field-card p {
+  margin: 0;
+  font-size: 14.5px;
+  color: #CFC8BC;
+}
+
+.rules-strip {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-left: 4px solid var(--amber);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+}
+
+.rules-strip-head {
+  margin-bottom: 12px;
+}
+
+.rules-list {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 8px;
+  font-size: 14.5px;
+  color: #DDD6CB;
+}
+
+/* Interactive Map */
+.map-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.sector-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.sector-btn {
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 15px;
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 92px;
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+
+.sector-btn:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-raised);
+}
+
+.sector-btn.active {
+  border-color: var(--red);
+  background: #231817;
+  box-shadow: inset 3px 0 0 var(--red);
+}
+
+.sector-btn-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+}
+
+.sector-code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.sector-name {
+  font-weight: 700;
+  font-size: 14.5px;
+  line-height: 1.35;
+}
+
+.risk-pill {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 3px;
+  text-transform: uppercase;
+}
+
+.risk-extreme { background: var(--red-bg); color: var(--red-soft); border: 1px solid rgba(220, 38, 38, 0.5); }
+.risk-high { background: var(--amber-bg); color: var(--amber-soft); border: 1px solid rgba(217, 119, 6, 0.5); }
+.risk-mid { background: var(--green-bg); color: var(--green-soft); border: 1px solid rgba(22, 163, 74, 0.45); }
+
+.sector-detail {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-top: 3px solid var(--amber);
+  border-radius: var(--radius);
+  padding: 22px;
+  position: sticky;
+  top: 84px;
+}
+
+.sector-detail-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 14px;
+}
+
+.sector-detail h3 {
+  font-family: var(--font-display);
+  font-size: 24px;
+  margin: 4px 0 0;
+  color: #FAF6F0;
+}
+
+.sector-detail p {
+  margin: 0 0 16px;
+  font-size: 15px;
+  color: #DDD6CB;
+}
+
+.detail-meta {
+  display: grid;
+  gap: 12px;
+}
+
+.detail-row {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+}
+
+.detail-row strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--amber-soft);
+  margin-bottom: 4px;
+}
+
+.detail-row span {
+  font-size: 14px;
+  color: var(--text);
+}
+
+/* Factions */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.filter-btn {
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 13.5px;
+  font-weight: 600;
+  transition: all 0.16s ease;
+}
+
+.filter-btn:hover {
+  color: var(--text);
+  border-color: var(--text-muted);
+}
+
+.filter-btn.active {
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--text);
+}
+
+.faction-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.faction-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.faction-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.faction-card h3 {
+  margin: 4px 0 0;
+  font-size: 20px;
+  font-family: var(--font-display);
+  color: #FAF6F0;
+}
+
+.faction-card p {
+  margin: 0;
+  font-size: 14.5px;
+  color: #D2CBC0;
+}
+
+.faction-specs {
+  display: grid;
+  gap: 6px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-size: 13.5px;
+}
+
+.faction-specs div strong {
+  color: var(--amber-soft);
+}
+
+/* Guide & Alert Preview */
+.guide-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.95fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.guide-block {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 18px;
+}
+
+.guide-block h3 {
+  margin: 0 0 12px;
+  font-size: 18px;
+  color: #FAF6F0;
+}
+
+.bullet-list {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 10px;
+  font-size: 14.5px;
+  color: #D9D2C7;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.cmd-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.cmd-table th,
+.cmd-table td {
+  text-align: left;
+  padding: 10px 10px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.cmd-table th {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.cmd-table code {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--amber-soft);
+  background: var(--bg);
+  padding: 2px 6px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+.preview-box {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+.preview-desc {
+  margin: 8px 0 14px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.preview-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.mini-tab {
+  min-height: 36px;
+  padding: 6px 11px;
+  font-size: 12.5px;
+  font-weight: 600;
+  background: var(--bg);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.mini-tab.active {
+  background: var(--red-bg);
+  color: var(--red-soft);
+  border-color: var(--red);
+}
+
+.ai-studio-mock {
+  background: #0B0B0C;
+  border: 1px dashed var(--border-strong);
+  border-radius: 6px;
+  padding: 16px;
+}
+
+/* Exact replica of Google AI Studio alert widget */
+.dl-alert-card {
+  font-family: 'Segoe UI', 'Roboto', 'Noto Sans', -apple-system, sans-serif;
+  max-width: 540px;
+  box-sizing: border-box;
+  background: #141312;
+  border: 1px solid #332E2A;
+  border-left: 3.5px solid #DC2626;
+  border-radius: 8px;
+  padding: 12px 15px;
+  color: #F2EDE4;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42);
+  line-height: 1.5;
+}
+
+.dl-alert-card.is-amber {
+  border-left-color: #D97706;
+}
+
+.dl-alert-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+
+.dl-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #F87171;
+}
+
+.dl-alert-card.is-amber .dl-badge {
+  color: #FBBF24;
+}
+
+.dl-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #DC2626;
+  display: inline-block;
+}
+
+.dl-alert-card.is-amber .dl-dot {
+  background: #D97706;
+}
+
+.dl-time {
+  font-size: 11px;
+  color: #A8A095;
+  font-family: var(--font-mono);
+}
+
+.dl-alert-title {
+  font-size: 13.8px;
+  font-weight: 700;
+  color: #FAF6F0;
+  margin-bottom: 3px;
+}
+
+.dl-alert-desc {
+  font-size: 12.6px;
+  color: #CFC8BC;
+}
+
+.preview-footnote {
+  margin: 14px 0 0;
+  font-size: 13.5px;
+  color: var(--text-muted);
+}
+
+/* Copy Station */
+.copy-station {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.station-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.station-tab {
+  min-height: 48px;
+  padding: 12px 18px;
+  background: transparent;
+  color: var(--text-muted);
+  border: none;
+  border-right: 1px solid var(--border);
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.station-tab:hover {
+  color: var(--text);
+  background: var(--surface);
+}
+
+.station-tab.active {
+  background: var(--surface);
+  color: #FAF6F0;
+  box-shadow: inset 0 3px 0 var(--red);
+}
+
+.station-panel {
+  padding: 22px;
+}
+
+.station-panel[hidden] {
+  display: none;
+}
+
+.panel-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.panel-bar h3 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  color: #FAF6F0;
+}
+
+.panel-bar p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.code-box {
+  margin: 0;
+  background: #0F0E0D;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.6;
+  color: #E7E1D7;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 380px;
+  overflow-y: auto;
+}
+
+.code-box-tall {
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  max-height: 440px;
+}
+
+.preset-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.preset-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.preset-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.preset-card h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 20px;
+  color: #FAF6F0;
+}
+
+.preset-card p {
+  margin: 0;
+  font-size: 14px;
+  color: #CFC8BC;
+}
+
+.sr-copy-source {
+  display: none;
+}
+
+.transfer-stack {
+  display: grid;
+  gap: 22px;
+}
+
+.transfer-card {
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.transfer-card:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+/* Footer */
+.site-footer {
+  padding: 28px 0 42px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.footer-inner p {
+  margin: 4px 0 0;
+  font-size: 13px;
+}
+
+.back-top {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  padding: 8px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+}
+
+.back-top:hover {
+  background: var(--surface);
+  color: var(--text);
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 100;
+  background: #FAF6F0;
+  color: #141312;
+  font-weight: 600;
+  font-size: 13.5px;
+  padding: 12px 18px;
+  border-radius: var(--radius);
+  border-left: 4px solid var(--red);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .hero-grid,
+  .map-layout,
+  .guide-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sector-detail {
+    position: static;
+  }
+
+  .card-grid-3,
+  .preset-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .faction-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .site-header {
+    position: static;
+  }
+
+  .faction-card-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .sector-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding: 36px 0 44px;
+  }
+
+  .section {
+    padding: 44px 0;
+  }
+
+  .brand-sub {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .pulse-dot {
+    animation: none;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Bỏ qua điều hướng</a>
@@ -166,11 +1316,11 @@
 
         <div class="map-layout">
           <div class="sector-grid" role="tablist" aria-label="Danh sách 8 phân khu Đại Học Đông Lăng" id="sector-grid">
-            <!-- Populated by app.js -->
+            <!-- Rendered by inline script -->
           </div>
 
           <article class="sector-detail" id="sector-detail" aria-live="polite">
-            <!-- Populated by app.js -->
+            <!-- Rendered by inline script -->
           </article>
         </div>
       </div>
@@ -194,7 +1344,7 @@
         </div>
 
         <div class="faction-grid" id="faction-grid">
-          <!-- Populated by app.js -->
+          <!-- Rendered by inline script -->
         </div>
       </div>
     </section>
@@ -276,7 +1426,7 @@
 
               <div class="ai-studio-mock">
                 <div class="dl-alert-preview" id="dl-alert-preview" aria-live="polite">
-                  <!-- Populated by app.js -->
+                  <!-- Rendered by inline script -->
                 </div>
               </div>
 
@@ -544,6 +1694,391 @@ Hãy xác nhận ngắn gọn 1 dòng rằng bạn đã nạp đủ hồ sơ, sa
 
   <div class="toast" id="copy-toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
-  <script src="app.js"></script>
+  <script>
+(function () {
+  'use strict';
+
+  const SECTORS = [
+    {
+      id: 'cong-chinh',
+      code: 'KHU 01 · TÂY NAM',
+      name: 'Cổng Chính & Chốt Gác Quân Đội',
+      risk: 'Cực nguy hiểm',
+      riskClass: 'risk-extreme',
+      control: 'Vùng Chết (Không phe nào kiểm soát)',
+      summary:
+        'Quảng trường rộng trước cổng sắt đã bị tường bê tông và rào thép gai cao 4m bít kín. Vài chiếc xe buýt trường và xe tải tiếp tế nằm lật chắn ngang mặt đường.',
+      resources: 'Đồ cá nhân rơi vãi trong xe buýt, bình cứu hỏa xe khách, nước đóng chai sót lại.',
+      hazards: 'Không gian trống trải không chỗ nấp; tháp canh bên ngoài thỉnh thoảng quét đèn pha và bắn cảnh cáo nếu có người lại gần rào thép gai.'
+    },
+    {
+      id: 'ktx-nam',
+      code: 'KHU 02 · TÂY BẮC',
+      name: 'Khu Ký Túc Xá Nam (A–B)',
+      risk: 'Nguy hiểm cao',
+      riskClass: 'risk-high',
+      control: 'Băng Hắc Quạ',
+      summary:
+        'Hai tòa nhà 6 tầng bê tông cũ nối với nhau bằng cầu hành lang tầng 3. Cầu thang bộ luôn có người canh gác bằng ống tuýp sắt và gậy nhôm.',
+      resources: 'Mì gói, thực phẩm khô, quần áo ấm, gậy gộc, pin dự phòng trong các tủ cá nhân.',
+      hazards: 'Hành lang hẹp và tối; người lạ tự ý bước vào sẽ bị chặn đòi phí qua cửa hoặc ăn đòn ngay tại cầu thang.'
+    },
+    {
+      id: 'ktx-nu',
+      code: 'KHU 03 · TRUNG BẮC',
+      name: 'Khu Ký Túc Xá Nữ & Hành Lang Nối (Khu C)',
+      risk: 'Ổ dịch cực lớn',
+      riskClass: 'risk-extreme',
+      control: 'Vùng Đỏ Đầu Tiên',
+      summary:
+        'Nơi Dịch Bạch Nhãn bùng phát mạnh nhất đêm 14/11. Hai tầng dưới đầy cửa phòng bị đập vỡ và người nhiễm bệnh lang thang trong bóng tối; tầng 4–6 vẫn còn nhóm nhỏ cố thủ.',
+      resources: 'Thuốc cảm, băng vệ sinh (cầm máu rất tốt), đèn pin mini, quần áo dày và đồ ăn vặt.',
+      hazards: 'Chỉ cần một tiếng kính vỡ hay tiếng gào là cả hai đầu cầu thang bộ có thể bị người nhiễm bịt kín.'
+    },
+    {
+      id: 'giang-duong',
+      code: 'KHU 04 · TRUNG TÂM',
+      name: 'Cụm Giảng Đường Trung Tâm',
+      risk: 'Căng thẳng chính trị',
+      riskClass: 'risk-mid',
+      control: 'Ban Tự Quản (Hội Sinh Viên & Đội Cờ Đỏ)',
+      summary:
+        'Tòa nhà lớn nhất trường với cửa kính gia cố bằng bàn ghế chồng cao và máy phát điện chạy 2 tiếng mỗi tối. Là nơi phân phát phiếu khẩu phần và đặt phòng giam tạm.',
+      resources: 'Kho nước đóng chai, bản đồ khuôn viên, loa nội bộ và chỗ ngủ tạm có người gác.',
+      hazards: 'Muốn vào phải nộp vũ khí và tuân thủ nội quy khắt khe; kẻ chống đối dễ bị trục xuất ra khu nguy hiểm vào ban đêm.'
+    },
+    {
+      id: 'nha-thi-dau',
+      code: 'KHU 05 · KHU BẮC',
+      name: 'Nhà Thi Đấu & Sân Vận Động',
+      risk: 'Nguy hiểm cao',
+      riskClass: 'risk-high',
+      control: 'Băng Hắc Quạ & Dân CLB Võ Thuật',
+      summary:
+        'Sàn gỗ rộng, phòng tập boxing, kho dụng cụ thể thao và khán đài bê tông giáp sườn đồi. Vừa là căn cứ phụ, vừa là nơi tổ chức các trận đấu tay đôi chia địa bàn.',
+      resources: 'Gậy bóng chày, gậy kendo, băng quấn tay, dây nhảy, đồ bảo hộ thể thao.',
+      hazards: 'Luật ở đây giải quyết bằng nắm đấm; phía sau khán đài giáp sườn đồi tối và đôi khi có người nhiễm lạc từ Khu C sang.'
+    },
+    {
+      id: 'xuong-co-khi',
+      code: 'KHU 06 · KHU ĐÔNG',
+      name: 'Xưởng Cơ Khí & Kho Kỹ Thuật',
+      risk: 'Trung lập có vũ trang',
+      riskClass: 'risk-mid',
+      control: 'Xưởng Thép',
+      summary:
+        'Mùi dầu máy và thép hàn nồng nặc sau lớp cửa cuốn sắt nặng. Nơi duy nhất còn máy phát diesel cỡ lớn, máy hàn và dụng cụ gia cố vũ khí cận chiến.',
+      resources: 'Ống tuýp thép, cờ lê hạng nặng, xà beng, băng keo điện, pin và sửa bộ đàm.',
+      hazards: 'Nhóm Xưởng Thép không cho ai vào tay không; phải có thực phẩm, thuốc men hoặc nhiên liệu để đổi ngang.'
+    },
+    {
+      id: 'tram-y-te',
+      code: 'KHU 07 · ĐÔNG BẮC',
+      name: 'Trạm Y Tế & Tòa Lab Sinh Học B2',
+      risk: 'Cực nhạy cảm',
+      riskClass: 'risk-high',
+      control: 'Nhóm Trạm Y Tế (Lab B2 bị khóa kín)',
+      summary:
+        'Trạm Y Tế 2 tầng giữ lượng kháng sinh, cồn sát trùng và chỉ khâu ít ỏi. Sát bên qua một sân nhỏ là Tòa Phòng Thí Nghiệm B2 tối om, cửa khóa từ bên trong.',
+      resources: 'Kháng sinh, thuốc giảm đau, cồn 90 độ, băng gạc, kéo và dao mổ.',
+      hazards: 'Kho thuốc là mục tiêu nhòm ngó của nhiều băng nhóm; khu vực quanh Tòa Lab B2 luôn có mùi hóa chất nặng và dấu hiệu vật lộn cũ.'
+    },
+    {
+      id: 'cang-tin',
+      code: 'KHU 08 · KHU TÂY',
+      name: 'Căng-tin, Kho Lương & Tháp Phát Thanh',
+      risk: 'Điểm nóng tranh chấp',
+      riskClass: 'risk-extreme',
+      control: 'Vùng Tranh Chấp (Ban Tự Quản vs. Hắc Quạ)',
+      summary:
+        'Khu căng-tin đã bị cướp phá ngay đêm đầu tiên, nhưng kho đông lạnh tầng hầm vẫn bị khóa cửa sắt dày. Kế bên là Tháp Phát Thanh 4 tầng phủ dây leo.',
+      resources: 'Kho gạo/đồ hộp tầng hầm (chưa mở được), thiết bị phát loa toàn trường và máy thu radio sóng ngắn.',
+      hazards: 'Thường xuyên xảy ra đụng độ tay chân giữa các nhóm đi lục đồ; tầng hầm tối và dễ bị kẹt khi cửa sắt đóng sập.'
+    }
+  ];
+
+  const FACTIONS = [
+    {
+      category: 'order',
+      badge: 'TRẬT TỰ & KHẨU PHẦN',
+      name: 'Ban Tự Quản',
+      territory: 'Cụm Giảng Đường Trung Tâm',
+      desc: 'Tập hợp Hội Sinh Viên và Đội Cờ Đỏ. Dùng phiếu đồ ăn, điện máy phát và chỗ ngủ an toàn để kiểm soát đám đông — bề ngoài lịch sự nhưng thực dụng và sẵn sàng loại bỏ kẻ không phục tùng.',
+      weapons: 'Dùi cui cao su bảo vệ, khiên tự chế từ mặt bàn, áp đảo số đông.',
+      faces: 'Lục Thừa An (Chủ tịch Hội SV) · Đinh Hạo Nam (Đội trưởng Đội Cờ Đỏ)'
+    },
+    {
+      category: 'gang',
+      badge: 'NẮM ĐẤM & ĐỊA BÀN',
+      name: 'Băng Hắc Quạ',
+      territory: 'KTX Nam (A–B) & Nhà Thi Đấu',
+      desc: 'Sinh viên cá biệt, đàn anh lưu ban và dân CLB Boxing/Thể chất. Khinh ghét sự giả tạo của Ban Tự Quản, sống bằng luật nắm đấm và ranh giới địa bàn. Thu phí bảo kê thẳng mặt nhưng giữ lời với người trong băng.',
+      weapons: 'Ống tuýp quấn băng keo, gậy bóng chày nhôm, dây xích, boxing cận chiến.',
+      faces: 'Tần Kiệt (Cựu đội trưởng Boxing) · Chu Mạnh · Tô Niệm'
+    },
+    {
+      category: 'neutral',
+      badge: 'KỸ THUẬT & CHẾ TẠO',
+      name: 'Xưởng Thép',
+      territory: 'Xưởng Cơ Khí Khu Đông',
+      desc: 'Nhóm sinh viên cơ khí và điện tử thực dụng. Không đứng về phe nào, chỉ giữ chặt cửa cuốn sắt và đổi vũ khí tự chế, giáp cẳng tay hoặc sửa bộ đàm lấy thực phẩm và nhiên liệu diesel.',
+      weapons: 'Cờ lê hạng nặng, xà beng, chướng ngại vật trong xưởng.',
+      faces: 'Lâm Trạch (Trưởng xưởng) · Bạch Tiểu Vũ (Sinh viên Điện – Điện Tử)'
+    },
+    {
+      category: 'neutral',
+      badge: 'Y TẾ & CỨU THƯƠNG',
+      name: 'Nhóm Trạm Y Tế',
+      territory: 'Trạm Y Tế Khu Đông Bắc',
+      desc: 'Bác sĩ trực nội trú cùng sinh viên Y – Điều Dưỡng cố giữ Trạm Y Tế làm khu trung lập. Kháng sinh cạn dần buộc họ phải chọn lọc người cứu và bắt đầu dùng thuốc đổi lấy sự bảo vệ.',
+      weapons: 'Tránh đánh trực diện; tự vệ bằng cửa khóa trong, dao mổ và cồn.',
+      faces: 'Bác sĩ Diệp Thanh · Thẩm Di (Sinh viên Điều Dưỡng)'
+    },
+    {
+      category: 'freelance',
+      badge: 'TỰ DO & TIN ĐỒN',
+      name: 'Kẻ Lang Thang & Nhóm Nhỏ',
+      territory: 'Rải rác KTX C, Tháp Phát Thanh, Căng-tin',
+      desc: 'Sinh viên thường bị kẹt, kẻ bị Ban Tự Quản đuổi đi hoặc nhân sự ca đêm mắc kẹt trong trường. Dễ bị bắt nạt nhưng lại nắm nhiều lối tắt, chìa khóa phụ và những cú lật kèo khó lường nhất.',
+      weapons: 'Bất cứ thứ gì nhặt được: ghế gấp, dao dọc giấy, bình cứu hỏa, gạch đá.',
+      faces: 'Lão Triệu (Bảo vệ ca đêm Cổng Phụ) cùng nhiều nhóm sinh viên lẻ'
+    }
+  ];
+
+  const ALERT_SAMPLES = {
+    pa: {
+      amber: false,
+      badge: 'LOA PHÁT THANH · PHONG TỎA CẤP 4',
+      time: 'Ngày 1 · 22:18 · Giảng Đường Trung Tâm',
+      title: 'Cổng Chính Đã Khóa — Điện Lưới & Sóng Di Động Bị Cắt',
+      desc: 'Hàng rào thép gai đã chốt kín quanh Đại Học Đông Lăng. Người nhiễm bệnh từ hướng KTX Khu C vừa tràn sang khu vực sân Giảng Đường Trung Tâm.'
+    },
+    radio: {
+      amber: true,
+      badge: 'TẦN SỐ BỘ ĐÀM · KÊNH 04',
+      time: 'Ngày 2 · 01:40 · Xưởng Cơ Khí',
+      title: 'Tín Hiệu Rè Sóng Từ Tầng 5 KTX Khu C',
+      desc: 'Một giọng nữ đứt quãng cầu cứu trên kênh bộ đàm bảo vệ: "Cửa cầu thang tầng 4 sắp bung rồi, ai có đèn hay gậy sắt gần khu C xin hãy..." — sóng lập tức nhiễu trắng.'
+    },
+    turf: {
+      amber: true,
+      badge: 'BIẾN ĐỘNG ĐỊA BÀN · KHU TÂY',
+      time: 'Ngày 2 · 09:15 · Căng-tin Tổng Hợp',
+      title: 'Đội Cờ Đỏ & Băng Hắc Quạ Đụng Độ Trước Cửa Kho Lương',
+      desc: 'Hai bên vừa xô xát bằng dùi cui và ống tuýp sắt quanh lối xuống tầng hầm căng-tin. Tần Kiệt đã tuyên bố cấm người của Ban Tự Quản bén mảng sang cầu nối KTX Nam.'
+    },
+    outbreak: {
+      amber: false,
+      badge: 'CẢNH BÁO Ổ DỊCH · KHU ĐÔNG BẮC',
+      time: 'Ngày 2 · 20:05 · Sân Sau Tòa Lab B2',
+      title: 'Tiếng Kính Vỡ Vang Lên Từ Cửa Phụ Phòng Thí Nghiệm',
+      desc: 'Ít nhất bốn bóng người nhiễm bệnh vừa tràn ra khoảng sân nối giữa Tòa Lab B2 và Trạm Y Tế. Đèn hành lang Trạm Y Tế đã lập tức bị tắt để tránh thu hút chú ý.'
+    }
+  };
+
+  /* 1. Render 8 Sectors */
+  const sectorGrid = document.getElementById('sector-grid');
+  const sectorDetail = document.getElementById('sector-detail');
+
+  function renderSectorDetail(sector) {
+    sectorDetail.innerHTML = `
+      <div class="sector-detail-head">
+        <div>
+          <span class="mono-label">${sector.code}</span>
+          <h3>${sector.name}</h3>
+        </div>
+        <span class="risk-pill ${sector.riskClass}">${sector.risk}</span>
+      </div>
+      <p>${sector.summary}</p>
+      <div class="detail-meta">
+        <div class="detail-row">
+          <strong>Lực lượng kiểm soát</strong>
+          <span>${sector.control}</span>
+        </div>
+        <div class="detail-row">
+          <strong>Tài nguyên có thể tìm thấy</strong>
+          <span>${sector.resources}</span>
+        </div>
+        <div class="detail-row">
+          <strong>Rủi ro &amp; lưu ý sinh tồn</strong>
+          <span>${sector.hazards}</span>
+        </div>
+      </div>
+    `;
+  }
+
+  SECTORS.forEach(function (sector, idx) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'sector-btn' + (idx === 0 ? ' active' : '');
+    btn.setAttribute('role', 'tab');
+    btn.setAttribute('aria-selected', idx === 0 ? 'true' : 'false');
+    btn.innerHTML = `
+      <span class="sector-btn-top">
+        <span class="sector-code">${sector.code}</span>
+        <span class="risk-pill ${sector.riskClass}">${sector.risk}</span>
+      </span>
+      <span class="sector-name">${sector.name}</span>
+    `;
+    btn.addEventListener('click', function () {
+      sectorGrid.querySelectorAll('.sector-btn').forEach(function (el) {
+        el.classList.remove('active');
+        el.setAttribute('aria-selected', 'false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+      renderSectorDetail(sector);
+    });
+    sectorGrid.appendChild(btn);
+  });
+  renderSectorDetail(SECTORS[0]);
+
+  /* 2. Render & Filter 5 Factions */
+  const factionGrid = document.getElementById('faction-grid');
+  const filterBtns = document.querySelectorAll('#faction-filters .filter-btn');
+
+  function renderFactions(filter) {
+    factionGrid.innerHTML = '';
+    const list = filter === 'all' ? FACTIONS : FACTIONS.filter(function (f) { return f.category === filter; });
+    list.forEach(function (f) {
+      const card = document.createElement('article');
+      card.className = 'faction-card';
+      card.innerHTML = `
+        <div class="faction-card-head">
+          <div>
+            <span class="mono-label">${f.badge}</span>
+            <h3>${f.name}</h3>
+          </div>
+          <span class="tag">${f.territory}</span>
+        </div>
+        <p>${f.desc}</p>
+        <div class="faction-specs">
+          <div><strong>Vũ khí &amp; lối đánh:</strong> ${f.weapons}</div>
+          <div><strong>Gương mặt đáng chú ý:</strong> ${f.faces}</div>
+        </div>
+      `;
+      factionGrid.appendChild(card);
+    });
+  }
+
+  filterBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      filterBtns.forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      renderFactions(btn.getAttribute('data-filter'));
+    });
+  });
+  renderFactions('all');
+
+  /* 3. Alert Preview Tabs */
+  const previewContainer = document.getElementById('dl-alert-preview');
+  const alertTabs = document.querySelectorAll('#alert-preview-tabs .mini-tab');
+
+  function renderAlertPreview(key) {
+    const item = ALERT_SAMPLES[key] || ALERT_SAMPLES.pa;
+    previewContainer.innerHTML = `
+      <div class="dl-alert-card ${item.amber ? 'is-amber' : ''}">
+        <div class="dl-alert-top">
+          <span class="dl-badge"><span class="dl-dot"></span>${item.badge}</span>
+          <span class="dl-time">${item.time}</span>
+        </div>
+        <div class="dl-alert-title">${item.title}</div>
+        <div class="dl-alert-desc">${item.desc}</div>
+      </div>
+    `;
+  }
+
+  alertTabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      alertTabs.forEach(function (t) {
+        t.classList.remove('active');
+        t.setAttribute('aria-selected', 'false');
+      });
+      tab.classList.add('active');
+      tab.setAttribute('aria-selected', 'true');
+      renderAlertPreview(tab.getAttribute('data-alert'));
+    });
+  });
+  renderAlertPreview('pa');
+
+  /* 4. Copy Station Tabs */
+  const stationTabs = document.querySelectorAll('.station-tab');
+  const stationPanels = document.querySelectorAll('.station-panel');
+
+  stationTabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      const targetId = tab.getAttribute('data-panel');
+      stationTabs.forEach(function (t) {
+        t.classList.remove('active');
+        t.setAttribute('aria-selected', 'false');
+      });
+      stationPanels.forEach(function (p) {
+        p.classList.remove('active');
+        p.hidden = true;
+      });
+      tab.classList.add('active');
+      tab.setAttribute('aria-selected', 'true');
+      const target = document.getElementById(targetId);
+      if (target) {
+        target.classList.add('active');
+        target.hidden = false;
+      }
+    });
+  });
+
+  /* 5. Copy to Clipboard with file:// Fallback */
+  const toast = document.getElementById('copy-toast');
+  let toastTimer = null;
+
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toast.classList.remove('show');
+    }, 2400);
+  }
+
+  function fallbackCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try {
+      ok = document.execCommand('copy');
+    } catch (e) {
+      ok = false;
+    }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  document.querySelectorAll('.copy-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const id = btn.getAttribute('data-copy-target');
+      const source = document.getElementById(id);
+      if (!source) return;
+      const text = source.textContent.trim();
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(
+          function () { showToast('Đã sao chép vào bộ nhớ tạm.'); },
+          function () {
+            if (fallbackCopy(text)) showToast('Đã sao chép vào bộ nhớ tạm.');
+            else showToast('Không thể sao chép tự động — hãy bôi đen và nhấn Ctrl+C.');
+          }
+        );
+      } else {
+        if (fallbackCopy(text)) showToast('Đã sao chép vào bộ nhớ tạm.');
+        else showToast('Không thể sao chép tự động — hãy bôi đen và nhấn Ctrl+C.');
+      }
+    });
+  });
+})();
+  </script>
 </body>
 </html>
